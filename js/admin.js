@@ -184,6 +184,10 @@
     $('pMarca').value = p?.marca || '';
     $('pDesc').value = p?.descripcion || '';
     $('pCarac').value = (p?.caracteristicas || []).join('\n');
+    $('pNombreEn').value = p?.nombre_en || '';
+    $('pDescEn').value = p?.descripcion_en || '';
+    $('pCaracEn').value = (p?.caracteristicas_en || []).join('\n');
+    $('pIngles').open = !!(p?.nombre_en || p?.descripcion_en);
     $('pPrecio').value = p?.precio ?? '';
     $('pMoneda').value = p?.moneda || 'PEN';
     $('pOrden').value = p?.orden ?? 0;
@@ -283,6 +287,9 @@
         marca: $('pMarca').value.trim() || null,
         descripcion: $('pDesc').value.trim() || null,
         caracteristicas: $('pCarac').value.split('\n').map(s => s.trim()).filter(Boolean),
+        nombre_en: $('pNombreEn').value.trim() || null,
+        descripcion_en: $('pDescEn').value.trim() || null,
+        caracteristicas_en: $('pCaracEn').value.split('\n').map(s => s.trim()).filter(Boolean),
         precio: $('pPrecio').value === '' ? null : Number($('pPrecio').value),
         moneda: $('pMoneda').value,
         orden: Number($('pOrden').value) || 0,

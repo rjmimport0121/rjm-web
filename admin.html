@@ -169,6 +169,13 @@
     </div>
     <div class="campo"><label for="pDesc">Descripción</label><textarea id="pDesc" maxlength="2000"></textarea></div>
     <div class="campo"><label for="pCarac">Características (una por línea)</label><textarea id="pCarac" placeholder="Material: acero&#10;Calibre: 10-46&#10;Compatible con guitarra eléctrica"></textarea></div>
+    <details class="ingles" id="pIngles">
+      <summary>En inglés (opcional): tienda internacional rjmimport.com/en/</summary>
+      <p class="ayuda">Si lo dejas vacío, la tienda en inglés muestra el texto en español. El precio se convierte solo a dólares.</p>
+      <div class="campo"><label for="pNombreEn">Nombre en inglés</label><input id="pNombreEn" maxlength="140" placeholder="Ej.: Korg AW-4G-BK clip-on tuner"/></div>
+      <div class="campo"><label for="pDescEn">Descripción en inglés</label><textarea id="pDescEn" maxlength="2000"></textarea></div>
+      <div class="campo"><label for="pCaracEn">Características en inglés (una por línea)</label><textarea id="pCaracEn"></textarea></div>
+    </details>
     <div class="fila">
       <div class="campo"><label for="pPrecio">Precio (IGV incluido)</label><input id="pPrecio" type="number" min="0" step="0.01" placeholder="vacío = consultar"/></div>
       <div class="campo"><label for="pMoneda">Moneda</label><select id="pMoneda"><option value="PEN">Soles (S/)</option><option value="USD">Dólares (US$)</option></select></div>

@@ -17,8 +17,37 @@
   // Limpia la sesión antigua, que antes compartían el panel y el portal.
   try { localStorage.removeItem('sb-' + new URL(cfg.SUPABASE_URL).hostname.split('.')[0] + '-auth-token'); } catch (_) {}
 
+  // Idioma de la página: <html lang="en"> es la versión en inglés (/en/).
+  const EN = String(document.documentElement.lang || '').toLowerCase().startsWith('en');
+  const TC = Number(cfg.TIPO_CAMBIO) > 0 ? Number(cfg.TIPO_CAMBIO) : null;
+
   window.RJM = {
     cfg,
+    en: EN,
+    // Texto según el idioma: RJM.t('Agregar', 'Add').
+    t: (es, en) => (EN ? en : es),
+    // Nombre visible de un grupo o subgrupo (los datos se guardan en español).
+    cat: s => (EN && s && (window.RJM_CATEGORIAS_EN || {})[s]) || s || '',
+    // En inglés, cada producto usa sus textos *_en (si existen) y su precio pasa a
+    // dólares aproximados; los datos originales quedan en *_es para buscar y enviar.
+    localizar(p) {
+      if (!EN || !p) return p;
+      const q = { ...p, nombre_es: p.nombre, descripcion_es: p.descripcion, precio_original: p.precio, moneda_original: p.moneda };
+      if (p.nombre_en) q.nombre = p.nombre_en;
+      if (p.descripcion_en) q.descripcion = p.descripcion_en;
+      if (Array.isArray(p.caracteristicas_en) && p.caracteristicas_en.length) q.caracteristicas = p.caracteristicas_en;
+      if (p.precio != null && TC) {
+        let monto = Number(p.precio);
+        if (cfg.EXPORT_SIN_IGV !== false && p.precio_incluye_igv !== false) monto /= 1.18;
+        if (p.moneda !== 'USD') { q.precio_soles = Math.round(monto * 100) / 100; monto /= TC; }
+        q.precio = Math.round(monto * 100) / 100;
+        q.moneda = 'USD';
+        q.precio_aprox = p.moneda !== 'USD';
+      } else if (p.precio != null && p.moneda !== 'USD') {
+        q.precio = null; // sin tipo de cambio configurado: se cotiza
+      }
+      return q;
+    },
     configurado: listo,
     area,
     sb: listo ? window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, opciones) : null,
@@ -65,7 +94,7 @@
     precio(monto, moneda = 'PEN') {
       if (monto === null || monto === undefined || monto === '') return '';
       const n = Number(monto);
-      const s = n.toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const s = n.toLocaleString(EN ? 'en-US' : 'es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       return (moneda === 'USD' ? 'US$ ' : 'S/ ') + s;
     },
 

@@ -10,3 +10,4 @@ android-app
 worker.js
 node_modules
 .github
+scripts

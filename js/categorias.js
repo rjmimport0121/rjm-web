@@ -13,3 +13,33 @@ window.RJM_CATEGORIAS = [
     'Maderas para Instrumentos', 'Trastes', 'Cejuelas & Huesos',
     'Herramientas de Luthier', 'Adhesivos Especiales'] },
 ];
+
+// Nombres en inglés para la versión /en/ (los productos siguen guardando el
+// nombre en español). Si agregas un subgrupo arriba, añade aquí su traducción.
+window.RJM_CATEGORIAS_EN = {
+  'Accesorios para Guitarra': 'Guitar Accessories',
+  'Componentes Electrónicos': 'Electronic Components',
+  'Materiales de Luthiería': 'Luthier Supplies',
+  'Cuerdas para Guitarra': 'Guitar Strings',
+  'Clavijeros': 'Tuning Machines',
+  'Afinadores Digitales': 'Digital Tuners',
+  'Correas para Guitarra': 'Guitar Straps',
+  'Cables de Audio': 'Audio Cables',
+  'Capos / Cejillas': 'Capos',
+  'Puentes, Selletas & Pines': 'Bridges, Saddles & Pins',
+  'Pickguards': 'Pickguards',
+  'Perillas (Knobs)': 'Knobs',
+  'Jack & Conectores': 'Jacks & Connectors',
+  'Preamplificadores': 'Preamps',
+  'Pastillas Piezoeléctricas': 'Piezo Pickups',
+  'Micrófonos para Guitarra': 'Guitar Microphones',
+  'Ecualizadores': 'Equalizers',
+  'Potenciómetros': 'Potentiometers',
+  'Switches': 'Switches',
+  'Placas Electrónicas': 'Circuit Boards',
+  'Maderas para Instrumentos': 'Tonewoods',
+  'Trastes': 'Fretwire',
+  'Cejuelas & Huesos': 'Nuts & Bone Blanks',
+  'Herramientas de Luthier': 'Luthier Tools',
+  'Adhesivos Especiales': 'Specialty Adhesives',
+};
