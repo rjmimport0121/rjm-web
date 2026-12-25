@@ -17,5 +17,12 @@ window.RJM_CONFIG = {
   // Segundo número de WhatsApp (por ejemplo, WhatsApp Business), con código de país: '51999888777'.
   // Vacío = no se muestra.
   WHATSAPP_2: '',
-  WHATSAPP_2_NOMBRE: 'WhatsApp Business'
+  WHATSAPP_2_NOMBRE: 'WhatsApp Business',
+  // Versión en inglés (/en/): los precios en soles se muestran en dólares aproximados.
+  // TIPO_CAMBIO: soles por 1 dólar (referencia SUNAT/SBS). Actualízalo cuando cambie.
+  // También lo leen las páginas de producto en inglés (worker.js).
+  TIPO_CAMBIO: 3.48,
+  // La exportación de bienes no está afecta al IGV (Ley del IGV, art. 33):
+  // true = al cliente extranjero se le muestra el precio sin IGV (precio / 1.18).
+  EXPORT_SIN_IGV: true
 };

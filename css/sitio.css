@@ -87,6 +87,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 .anuncio span{display:inline-flex;align-items:center;gap:6px}
 .anuncio .ic{width:16px;height:16px;color:var(--ambar)}
 .anuncio .anuncio-2,.anuncio .anuncio-3{display:none}
+.anuncio a{color:inherit;text-decoration:none}
+.anuncio-idioma{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 4px;font-weight:700;color:#fff!important;text-decoration:underline!important;text-underline-offset:3px}
 @media(min-width:600px){.anuncio .anuncio-2{display:inline-flex}}
 @media(min-width:1080px){.anuncio .anuncio-3{display:inline-flex}}
 
